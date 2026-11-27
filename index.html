@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffd23f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KG Control"><title>King Group Control Center</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#fff4dc;color:#111;display:flex;align-items:center;justify-content:center;height:100vh}</style>
+</head><body><div id="m">กำลังโหลด King Group Control Center...</div>
+<script>
+// หน้านี้ดึงหน้าจอล่าสุดจาก Apps Script ทุกครั้ง (แก้ใน Apps Script แล้วไม่ต้องอัป GitHub ซ้ำ)
+// ใช้แทนการเปิดลิงก์ script.google.com ตรง ๆ ซึ่งเปิดไม่ได้ใน Chrome ที่ล็อกอิน Google หลายบัญชี
+var API = 'https://script.google.com/macros/s/AKfycbxX1eUsu9wqGjg8bVaNYxfqCrsErKKgKalzkUZZc2oF1URgw2AiLRwNAh8uwRqROIwu/exec';
+window.KG_API_URL = API;
+function show(h) { document.open(); document.write(h); document.close(); }
+function get() {
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'source' }), redirect: 'follow' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (!j.ok) throw new Error(j.error || 'error'); return j.html; });
+}
+get().then(function (h) { try { localStorage.setItem('kgcc_src', h); } catch (e) {} show(h); })
+  .catch(function (e) {
+    var c = null; try { c = localStorage.getItem('kgcc_src'); } catch (x) {}
+    if (c) show(c); else document.getElementById('m').textContent = 'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง (' + (e.message || e) + ')';
+  });
+</script></body></html>
